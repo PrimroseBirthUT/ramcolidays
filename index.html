@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Key Dates</title>
+<style>
+:root{--bg:#fbf9fb;--card:#fff;--ink:#2a2927;--mut:#6b6862;--acc:#3d6b6b;--acc2:#e7efee;--line:#e1ddd5;--warn:#9a3b3b;--soon:#8a5a1a;--soonbg:#fbf1e2}
+*{box-sizing:border-box}html{min-height:100%;background:linear-gradient(to bottom right,#f7cfe0,#c9e0f7) fixed}
+body{margin:0;min-height:100vh;font:15px/1.5 system-ui,-apple-system,sans-serif;background:linear-gradient(to bottom right,#f7cfe0,#c9e0f7) fixed;color:var(--ink);color-scheme:light}
+header{display:flex;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:rgba(255,255,255,.75);backdrop-filter:blur(6px)}
+header h1{font-size:17px;margin:0 auto 0 0;display:flex;gap:10px;align-items:center}
+main{max-width:1000px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:19px}h3{font-size:15px;margin:18px 0 8px}
+button,.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 11px;border-radius:7px;cursor:pointer;text-decoration:none;display:inline-block}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc)}button.w{color:var(--warn)}button.sm,.btn.sm{padding:3px 8px;font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input,textarea,select{font:inherit;width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:10px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}nav.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+.hide{display:none!important}.m{color:var(--mut);font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chk{display:flex;gap:8px;align-items:flex-start;color:var(--ink);margin:0;font-size:14px}.chk input{width:auto;margin-top:4px}
+.hero{text-align:center;padding:28px 16px}.hero .num{font-size:84px;font-weight:700;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.hero .unit{font-size:18px;color:var(--mut)}.hero .what{font-size:22px;margin-top:12px;font-weight:600}.hero .when{color:var(--mut)}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--acc2);color:var(--ink);white-space:nowrap}
+.soon{background:var(--soonbg);color:var(--soon)}
+details.grp{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;background:var(--card)}
+details.grp summary{cursor:pointer;padding:10px 12px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+details.grp .body{padding:0 12px 12px}
+.lib-item{display:grid;grid-template-columns:1fr auto;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}
+.lib-item:last-child{border-bottom:0}
+.month h3{border-bottom:1px solid var(--line);padding-bottom:4px}
+#cover{position:fixed;inset:0;background:linear-gradient(to bottom right,#f7cfe0,#c9e0f7);z-index:9;padding:40px;color:var(--mut)}
+.notice{background:var(--acc2);border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+@media print{header,nav,.noprint{display:none!important}.card{border:0}}
+</style></head><body>
+<div id="cover" class="hide">Nothing here. Click to return.</div>
+
+
+<section id="app">
+<header><h1>Key Dates <select id="profSel" style="width:auto;font-size:14px" title="Client profile"></select></h1>
+<nav class="tabs"><button data-t="home" class="on">Countdown</button><button data-t="lib">Library</button><button data-t="custom">Custom dates</button><button data-t="year">Year view</button><button data-t="export">Export</button><button data-t="settings">Settings</button><button data-t="about">About</button></nav>
+<button id="hideBtn" title="Shortcut: Esc">Hide</button></header>
+<main>
+
+<div id="t-home">
+<div class="card hero" id="hero"></div>
+<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Upcoming</h2>
+<label style="margin:0;display:flex;gap:6px;align-items:center">Show next<select id="upRange" style="width:auto"><option value="30">30 days</option><option value="60" selected>60 days</option><option value="90">90 days</option><option value="180">6 months</option><option value="366">12 months</option></select></label></div>
+<div style="overflow-x:auto"><table><thead><tr><th>In</th><th>Date</th><th>Key date</th><th class="noprint">Add to calendar</th></tr></thead><tbody id="upBody"></tbody></table></div>
+<p class="m" id="upEmpty"></p></div>
+</div>
+
+<div id="t-lib" class="hide">
+<div class="card"><h2>Library</h2>
+<p class="m">Check the dates that matter for this profile. Movable dates are recalculated every year. The library is a reference, not a checklist; the client's own list of meaningful dates comes first.</p>
+<div class="row"><input id="libQ" placeholder="Search, e.g., Lucy, Easter, Thanksgiving" style="max-width:340px"><label class="chk"><input type="checkbox" id="libOnly">Show tracked only</label></div></div>
+<div id="libList"></div>
+</div>
+
+<div id="t-custom" class="hide">
+<div class="card"><h2 id="cTitle">Add a custom date</h2>
+<div class="g">
+<label>Type<select id="c_type">
+<option value="F">Every year on a date (MM-DD)</option>
+<option value="ONCE">One time only (specific date)</option>
+<option value="N">Weekday rule (e.g., 2nd Sunday of May)</option>
+<option value="M">Every month (e.g., 1st Sunday)</option>
+<option value="E">Days before/after Easter</option>
+<option value="OE">Days before/after Orthodox Easter</option>
+<option value="REL">Relative to a library date</option>
+</select></label>
+<label id="w_md">Date (MM-DD)<input id="c_md" placeholder="e.g., 12-13"></label>
+<label id="w_once" class="hide">Date<input type="date" id="c_once"></label>
+<label id="w_nth" class="hide">Rule<span class="row" style="flex-wrap:nowrap">
+<select id="c_nth"><option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option><option value="5">5th</option><option value="-1">Last</option></select>
+<select id="c_wd"></select><select id="c_mon"></select></span></label>
+<label id="w_e" class="hide">Days from Easter (negative = before)<input type="number" id="c_e" value="0"></label>
+<label id="w_rel" class="hide">Library date<select id="c_rel"></select></label>
+</div>
+<div class="g">
+<label>Start offset in days (−1 = the day before)<input type="number" id="c_off" value="0"></label>
+<label>Length in days (1 = single day)<input type="number" id="c_span" value="1" min="1" max="120"></label>
+<label>Label (use a code if privacy matters)<input id="c_label"></label>
+</div>
+<label>Note (optional)<input id="c_note"></label>
+<div class="row"><button class="p" id="cSave">Add date</button><button id="cCancel" class="hide">Cancel edit</button><span class="m" id="cPrev"></span></div>
+</div>
+<div class="card"><h2>Custom dates in this profile</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Label</th><th>Rule</th><th>Next</th><th></th></tr></thead><tbody id="cBody"></tbody></table></div></div>
+</div>
+
+<div id="t-year" class="hide">
+<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Year view</h2>
+<div class="row noprint"><select id="yrSel" style="width:auto"></select><button onclick="print()">Print</button></div></div>
+<p class="m">Every tracked date for the year, including the anticipation window you set in Settings.</p><div id="yrBody"></div></div>
+</div>
+
+<div id="t-export" class="hide">
+<div class="card"><h2>Add to Google Calendar or Apple Calendar (iCal)</h2>
+<div class="notice">Labels you export will be visible to anyone who can see that calendar. Consider using codes, a separate private calendar, or the "Private" option below.</div>
+<div class="g">
+<label>Years to include<select id="xYears"><option value="1">This year and next</option><option value="2">2 years</option><option value="3" selected>3 years</option><option value="5">5 years</option><option value="10">10 years</option></select></label>
+<label>Reminder<select id="xAlarm"><option value="-1">None</option><option value="0">Morning of</option><option value="1">1 day before</option><option value="3">3 days before</option><option value="7" selected>1 week before</option><option value="14">2 weeks before</option></select></label>
+<label>Event titles<select id="xPriv"><option value="0">Use labels as shown</option><option value="1">Private (title "Key date", details hidden)</option></select></label>
+</div>
+<label class="chk" style="margin-bottom:12px"><input type="checkbox" id="xWindow">Also add an anticipation-window event before each date</label>
+<div class="row"><button class="p" id="xIcs">Download .ics file (all tracked dates)</button></div>
+<h3>How to import</h3>
+<ul class="m"><li><b>Apple Calendar / iCal (Mac):</b> double-click the .ics file, or File → Import. On iPhone, open the file from Files or Mail and tap Add All.</li>
+<li><b>Google Calendar:</b> on a computer, open Google Calendar → Settings (gear) → Import &amp; export → Import, choose the .ics file and a calendar. Creating a separate calendar first makes it easy to remove later.</li>
+<li><b>Outlook:</b> File → Open &amp; Export → Import/Export → iCalendar.</li>
+<li>For a single date, use the Google or .ics buttons next to it on the Countdown or Year view.</li></ul>
+</div></div>
+
+<div id="t-settings" class="hide">
+<div class="card"><h2>Profile</h2>
+<div class="g"><label>Profile name (use a code, not a client's name)<input id="pName"></label>
+<label>Anticipation window (days before a date)<input type="number" id="pWin" min="0" max="60"></label></div>
+<div class="row"><button class="p" id="pSave">Save profile</button><button id="pNew">New profile</button><button id="pDup">Duplicate profile</button><button class="w" id="pDel">Delete profile</button></div>
+<p class="m">Use separate profiles for different clients. Each has its own tracked dates, custom dates, and window.</p></div>
+<div class="card"><h2>Data</h2>
+<h3>Backup</h3><div class="row"><button id="bExp">Download backup</button><button id="bImp">Restore backup</button></div>
+<p class="m">A backup file contains this device's profiles and dates. Store it somewhere private.</p>
+<h3>Erase</h3><button class="w" id="wipe">Erase all data on this device</button>
+<p class="m" id="setMsg"></p></div>
+</div>
+
+<div id="t-about" class="hide"><div class="card"><h2>About this tool</h2>
+<p>Key Dates helps a therapist and client see ahead to dates that may carry weight, so that support can be planned before the date rather than after. Many survivors of organized or ritual abuse notice distress, nightmares, or body memories that rise in the days or weeks before particular holidays, birthdays, or religious observances.</p>
+<h3>Suggested use</h3><ul>
+<li>Build the list with the client. Let the client name which dates matter; the library only saves typing.</li>
+<li>Set an anticipation window that matches the client's experience (for example, 14 days).</li>
+<li>Use the countdown in session to plan grounding, scheduling, sleep, and safety supports for the approaching window.</li>
+<li>Review the year view together a few times a year.</li></ul>
+<h3>Privacy</h3><ul>
+<li>All data stays in this browser on this device. Nothing is sent anywhere.</li>
+<li>Use profile codes rather than client names. Esc or Hide blanks the screen. On a shared device, use a private browser profile.</li>
+<li>Calendar exports leave this app; use the Private title option when needed.</li></ul>
+<h3>Date accuracy</h3><ul>
+<li>Catholic saints follow the General Roman Calendar (including additions through 2026) and the US proper calendar. Diocesan and national calendars may move or add celebrations; when a feast falls on a Sunday or in Holy Week it may be transferred.</li>
+<li>Easter is calculated by the Western (Gregorian) method; Orthodox Easter by the Julian method.</li>
+<li>LDS observances are listed for awareness; most are commemorations rather than official holidays. Conference and devotional dates should be confirmed each year.</li>
+<li>Solstices, equinoxes, and full moons are calculated in this device's time zone and are approximate (full moons may be off by a day).</li></ul>
+</div></div>
+
+</main></section>
+<input type="file" id="fileIn" accept=".txt,.json,.kdb" class="hide">
+
+<script src="key-dates-data.js"></script>
+<script>
+// ---------- date engine ----------
+const MS=864e5,MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MONS=['January','February','March','April','May','June','July','August','September','October','November','December'],WDS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const D=(y,m,d)=>new Date(y,m,d),addD=(dt,n)=>new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n),dayDiff=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/MS);
+const fmt=d=>MON3[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear(),fmtW=d=>WDS[d.getDay()].slice(0,3)+', '+fmt(d);
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return D(y,mo-1,da)}
+function oEaster(y){const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,mo=Math.floor((d+e+114)/31),da=((d+e+114)%31)+1;return addD(D(y,mo-1,da),13)}
+function nthWd(y,mon,nth,wd){if(nth===-1){const last=D(y,mon,0);return D(y,mon-1,last.getDate()-((last.getDay()-wd+7)%7))}
+const f=D(y,mon-1,1);const r=D(y,mon-1,1+((wd-f.getDay()+7)%7)+(nth-1)*7);return r.getMonth()===mon-1?r:null}
+const advent1=y=>{const c=D(y,11,25);return addD(c,-(c.getDay()||7)-21)};
+const epiUS=y=>{const j=D(y,0,2);return addD(j,(7-j.getDay())%7)};
+function jdToLocal(jd){const t=new Date((jd-2440587.5)*MS);return D(t.getFullYear(),t.getMonth(),t.getDate())}
+const rad=x=>x*Math.PI/180;
+// Meeus, Astronomical Algorithms ch. 27 (equinoxes/solstices), with periodic terms
+const SOLT=[[485,324.96,1934.136],[203,337.23,32964.467],[199,342.08,20.186],[182,27.85,445267.112],[156,73.14,45036.886],[136,171.52,22518.443],[77,222.54,65928.934],[74,296.72,3034.906],[70,243.58,9037.513],[58,119.81,33718.147],[52,297.17,150.678],[50,21.02,2281.226],[45,247.54,29929.562],[44,325.15,31555.956],[29,60.93,4443.417],[18,155.12,67555.328],[17,288.79,4562.452],[16,198.04,62894.029],[14,199.76,31436.921],[12,95.39,14577.848],[12,287.11,31931.756],[12,320.81,34777.259],[9,227.73,1222.114],[8,15.45,16859.074]];
+function solsticeJD(y,k){const Y=(y-2000)/1000;const C=[[2451623.80984,365242.37404,0.05169,-0.00411,-0.00057],[2451716.56767,365241.62603,0.00325,0.00888,-0.0003],[2451810.21715,365242.01767,-0.11575,0.00337,0.00078],[2451900.05952,365242.74049,-0.06223,-0.00823,0.00032]][k];
+const J0=C[0]+C[1]*Y+C[2]*Y*Y+C[3]*Y**3+C[4]*Y**4,T=(J0-2451545)/36525,W=rad(35999.373*T-2.47),dl=1+0.0334*Math.cos(W)+0.0007*Math.cos(2*W);
+let S=0;for(const[a,b,c]of SOLT)S+=a*Math.cos(rad(b+c*T));return J0+0.00001*S/dl-69/86400}
+const solstice=(y,k)=>jdToLocal(solsticeJD(y,k));
+// Meeus ch. 49 full moon with main periodic terms
+function fullMoonJD(k){const T=k/1236.85,E=1-0.002516*T-0.0000074*T*T;
+let J=2451550.09766+29.530588861*k+0.00015437*T*T-0.00000015*T**3+0.00000000073*T**4;
+const M=rad(2.5534+29.1053567*k-0.0000014*T*T),Mp=rad(201.5643+385.81693528*k+0.0107582*T*T+0.00001238*T**3),F=rad(160.7108+390.67050284*k-0.0016118*T*T),O=rad(124.7746-1.56375588*k+0.0020672*T*T),sn=Math.sin;
+J+=-0.40614*sn(Mp)+0.17302*E*sn(M)+0.01614*sn(2*Mp)+0.01043*sn(2*F)+0.00734*E*sn(Mp-M)-0.00515*E*sn(Mp+M)+0.00209*E*E*sn(2*M)-0.00111*sn(Mp-2*F)-0.00057*sn(Mp+2*F)+0.00056*E*sn(2*Mp+M)-0.00042*sn(3*Mp)+0.00042*E*sn(M+2*F)+0.00038*E*sn(M-2*F)-0.00024*E*sn(2*Mp-M)-0.00017*sn(O)-0.00007*sn(Mp+2*M)+0.00004*sn(2*Mp-2*F)+0.00004*sn(3*M)+0.00003*sn(Mp+M-2*F)+0.00003*sn(2*Mp+2*F)-0.00003*sn(Mp+M+2*F)+0.00003*sn(Mp-M+2*F)-0.00002*sn(Mp-M-2*F)-0.00002*sn(3*Mp+M)+0.00002*sn(4*Mp);
+return J-69/86400}
+function fullMoons(y){const out=[];let k=Math.floor((y-2000)*12.3685)-2;for(;;k++){const d=jdToLocal(fullMoonJD(k+0.5));if(d.getFullYear()<y)continue;if(d.getFullYear()>y)break;out.push(d)}return out}
+// Base dates for a rule in a year -> array of Date
+function baseDates(rule,y){const[p,a,b,c]=rule.split(':');switch(p){
+case 'F':{const[m,d]=a.split('-').map(Number);if(m===2&&d===29&&D(y,1,29).getMonth()!==1)return[];return[D(y,m-1,d)]}
+case 'ONCE':{const[yy,m,d]=a.split('-').map(Number);return yy===y?[D(yy,m-1,d)]:[]}
+case 'N':{const r=nthWd(y,+a,+b,+c);return r?[r]:[]}
+case 'M':{const o=[];for(let m=1;m<=12;m++){const r=nthWd(y,m,+a,+b);if(r)o.push(r)}return o}
+case 'E':return[addD(easter(y),+a)];case 'OE':return[addD(oEaster(y),+a)];
+case 'ADV':return[addD(advent1(y),+a)];
+case 'EPI':return[epiUS(y)];
+case 'BAP':{const e=epiUS(y);return[addD(e,e.getDate()>=7?1:7)]}
+case 'HF':{const c=D(y,11,25),w=c.getDay();return[w===0?D(y,11,30):addD(c,7-w)]}
+case 'ELEC':return[addD(nthWd(y,11,1,1),1)];
+case 'F13':{const o=[];for(let m=0;m<12;m++){const d=D(y,m,13);if(d.getDay()===5)o.push(d)}return o}
+case 'FM':return fullMoons(y);case 'SOL':return[solstice(y,+a)];
+case 'REL':{const it=LIB[a];return it?occInYear(it,y).map(o=>o.start):[]}}return[]}
+// item: {r:rule, s:span, o:offset}
+function occInYear(it,y){return baseDates(it.r,y).map(b=>{const s=addD(b,it.o||0);let span=it.s||1;
+if(span==='ADVSEASON')span=dayDiff(s,D(s.getFullYear(),11,24))+1;return{start:s,end:addD(s,span-1)}})}
+function occBetween(it,from,to){const out=[];for(let y=from.getFullYear()-1;y<=to.getFullYear()+1;y++)for(const o of occInYear(it,y))if(o.end>=from&&o.start<=to)out.push(o);return out.sort((a,b)=>a.start-b.start)}
+function nextOcc(it,d){const o=occBetween(it,d,addD(d,800));return o[0]||null}
+
+// ---------- library index ----------
+const LIB={};for(const g of LIB_GROUPS)for(const x of g.items){LIB[x[0]]={id:x[0],n:x[1],r:x[2],s:x[3]||1,o:x[4]||0,note:x[5]||'',g:g.g,gn:g.name}}
+function ruleText(it){const[p,a,b,c]=it.r.split(':');let t;switch(p){
+case 'F':{const[m,d]=a.split('-').map(Number);t=MONS[m-1]+' '+d;break}
+case 'ONCE':t='Once: '+fmt(new Date(a+'T00:00'));break;
+case 'N':t=(+b===-1?'Last':['','1st','2nd','3rd','4th','5th'][+b])+' '+WDS[+c]+' of '+MONS[+a-1];break;
+case 'M':t=(+a===-1?'Last':['','1st','2nd','3rd','4th','5th'][+a])+' '+WDS[+b]+' of every month';break;
+case 'E':t=+a?`Easter ${+a>0?'+':''}${a} days`:'Easter';break;case 'OE':t=+a?`Orthodox Easter ${+a>0?'+':''}${a} days`:'Orthodox Easter';break;
+case 'REL':t=LIB[a]?LIB[a].n:'(missing)';break;
+case 'ADV':t=+a===0?'First Sunday of Advent':+a===-7?'Sunday before Advent':`First Sunday of Advent +${a} days`;break;
+case 'EPI':t='Sunday between Jan 2 and 8';break;case 'BAP':t='Sunday after Epiphany (or Monday)';break;case 'HF':t='Sunday after Christmas (or Dec 30)';break;
+case 'ELEC':t='Tuesday after the 1st Monday of November';break;case 'F13':t='Any Friday the 13th';break;case 'FM':t='Each full moon';break;
+case 'SOL':t='Astronomical date (local time)';break;default:t='Calculated';}
+if(it.o)t+=`, ${it.o>0?'+':''}${it.o} day${Math.abs(it.o)===1?'':'s'}`;if(it.s==='ADVSEASON')t+=', through Dec 24';else if(it.s>1)t+=`, ${it.s} days`;return t}
+
+// ---------- storage ----------
+const KEY='kd_store_v1';const $=id=>document.getElementById(id);let state=null;
+async function save(){localStorage.setItem(KEY,JSON.stringify({v:1,plain:state}))}
+const newProfile=n=>({id:crypto.randomUUID(),name:n,win:14,tracked:[],custom:[]});
+const freshState=()=>{const p=newProfile('Profile 1');return{profiles:[p],cur:p.id,settings:{}}};
+const P=()=>state.profiles.find(p=>p.id===state.cur)||state.profiles[0];
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.plain&&o.plain.profiles)return o.plain}catch(e){}return null}
+function hideNow(){$('cover').classList.remove('hide');document.title='New Tab'}
+$('hideBtn').onclick=hideNow;$('cover').onclick=()=>{$('cover').classList.add('hide');document.title='Key Dates'};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state&&!e.target.closest('input,select,textarea'))hideNow()});
+
+// ---------- app ----------
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return D(d.getFullYear(),d.getMonth(),d.getDate())};
+function trackedItems(p=P()){const a=[];for(const id of p.tracked)if(LIB[id])a.push({...LIB[id],label:LIB[id].n,src:'lib'});
+for(const c of p.custom)a.push({...c,label:c.label,src:'custom',gn:'Custom'});return a}
+function enterApp(){renderProfiles();tab('home')}
+let curTab='home';
+function tab(t){curTab=t;document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+['home','lib','custom','year','export','settings','about'].forEach(x=>$('t-'+x).classList.toggle('hide',x!==t));render()}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+function render(){({home:renderHome,lib:renderLib,custom:renderCustom,year:renderYear,export:()=>{},settings:renderSettings,about:()=>{}})[curTab]()}
+function renderProfiles(){$('profSel').innerHTML=state.profiles.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');$('profSel').value=P().id}
+$('profSel').onchange=async()=>{state.cur=$('profSel').value;await save();render()};
+
+// calendar links
+const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+function gLink(it,o){const q=new URLSearchParams({action:'TEMPLATE',text:it.label,dates:ymd(o.start)+'/'+ymd(addD(o.end,1)),details:(it.note?it.note+'\n':'')+'Added from Key Dates'});return'https://calendar.google.com/calendar/render?'+q}
+function calBtns(it,o){return`<a class="btn sm" target="_blank" rel="noopener" href="${esc(gLink(it,o))}">Google</a> <button class="sm" data-ics="${esc(it.src)}|${esc(it.id)}|${ymd(o.start)}">.ics</button>`}
+function wireIcs(root){root.querySelectorAll('[data-ics]').forEach(b=>b.onclick=()=>{const[src,id,s]=b.dataset.ics.split('|');const it=trackedItems().find(x=>x.src===src&&x.id===id)||(LIB[id]&&{...LIB[id],label:LIB[id].n});
+const o=occBetween(it,new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6)),new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6)))[0];download(buildIcs([[it,o]],{alarm:-1,priv:false,win:false}),slug(it.label)+'.ics','text/calendar')})}
+const slug=s=>(s||'key-date').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'key-date';
+
+function inLabel(n){return n===0?'Today':n===1?'Tomorrow':n+' days'}
+function renderHome(){const p=P(),t=today(),items=trackedItems(p);
+if(!items.length){$('hero').innerHTML=`<div class="what">No dates tracked yet</div><p class="m">Open the Library to choose holidays and saints' days, or add custom dates such as birthdays.</p><button class="p" onclick="tab('lib')">Open Library</button>`;$('upBody').innerHTML='';$('upEmpty').textContent='';return}
+let best=[];for(const it of items){const o=nextOcc(it,t);if(!o)continue;const n=Math.max(0,dayDiff(t,o.start));const inside=t>=o.start&&t<=o.end;const days=inside?0:n;
+if(!best.length||days<best[0].days)best=[{it,o,days,inside}];else if(days===best[0].days)best.push({it,o,days,inside})}
+if(!best.length){$('hero').innerHTML='<div class="what">No upcoming dates</div>';}
+else{const b=best[0];const span=+b.o.end!==+b.o.start;
+const names=best.slice(0,4).map(x=>esc(x.it.label)).join(' · ')+(best.length>4?` and ${best.length-4} more`:'');
+$('hero').innerHTML=`<div class="m">Nearest key date${p.name?' for '+esc(p.name):''}</div>
+<div class="num">${b.inside&&span?'Now':b.days===0?'Today':b.days}</div><div class="unit">${b.inside&&span?'in progress':b.days===0?'':b.days===1?'day away':'days away'}</div>
+<div class="what">${names}</div><div class="when">${fmtW(b.o.start)}${span?' – '+fmtW(b.o.end):''}</div>
+${!b.inside&&b.days<=p.win&&b.days>0?`<p><span class="pill soon">Within the ${p.win}-day anticipation window</span></p>`:''}
+<div class="row noprint" style="justify-content:center;margin-top:12px">${calBtns(b.it,b.o)}</div>`;wireIcs($('hero'))}
+const rng=+$('upRange').value,end=addD(t,rng),rows=[];
+for(const it of items)for(const o of occBetween(it,t,end))rows.push({it,o,days:t>=o.start?0:dayDiff(t,o.start)});
+rows.sort((a,b)=>a.days-b.days||a.it.label.localeCompare(b.it.label));
+$('upBody').innerHTML=rows.map(r=>`<tr><td><span class="pill ${r.days<=p.win?'soon':''}">${t>=r.o.start&&+r.o.end!==+r.o.start?'Now':inLabel(r.days)}</span></td><td>${fmtW(r.o.start)}${+r.o.end!==+r.o.start?'<br><span class="m">to '+fmtW(r.o.end)+'</span>':''}</td><td>${esc(r.it.label)}<br><span class="m">${esc(r.it.gn)}${r.it.note?' · '+esc(r.it.note):''}</span></td><td class="noprint" style="white-space:nowrap">${calBtns(r.it,r.o)}</td></tr>`).join('');
+$('upEmpty').textContent=rows.length?'':'Nothing in this range.';wireIcs($('upBody'))}
+$('upRange').onchange=renderHome;
+
+// library
+function renderLib(){const p=P(),q=$('libQ').value.trim().toLowerCase(),only=$('libOnly').checked,t=today(),set=new Set(p.tracked);
+const openState={};document.querySelectorAll('#libList details').forEach(d=>openState[d.dataset.g]=d.open);
+$('libList').innerHTML=LIB_GROUPS.map(g=>{const its=g.items.map(x=>LIB[x[0]]).filter(it=>(!q||it.n.toLowerCase().includes(q)||ruleText(it).toLowerCase().includes(q))&&(!only||set.has(it.id)));
+if(!its.length)return'';const cnt=g.items.filter(x=>set.has(x[0])).length;const open=q||only||openState[g.g];
+return`<details class="grp" data-g="${g.g}" ${open?'open':''}><summary><span>${esc(g.name)}</span><span class="m">${cnt} tracked of ${g.items.length}</span></summary><div class="body">
+<div class="row" style="margin-bottom:6px"><button class="sm" data-all="${g.g}">Track all shown</button><button class="sm" data-none="${g.g}">Clear all shown</button></div>
+${its.map(it=>{const o=nextOcc(it,t);return`<div class="lib-item"><label class="chk"><input type="checkbox" data-tr="${it.id}" ${set.has(it.id)?'checked':''}><span>${esc(it.n)}<br><span class="m">${esc(ruleText(it))}${it.note?' · '+esc(it.note):''}${o?' · next '+fmt(o.start):''}</span></span></label>
+<div class="row" style="align-items:flex-start"><button class="sm" data-nov="${it.id}" title="Add the nine days before as a custom date">+ Novena</button><button class="sm" data-eve="${it.id}" title="Add the day before as a custom date">+ Eve</button></div></div>`}).join('')}</div></details>`}).join('')||'<p class="m">No matches.</p>';
+document.querySelectorAll('[data-tr]').forEach(c=>c.onchange=async()=>{const id=c.dataset.tr;if(c.checked){if(!p.tracked.includes(id))p.tracked.push(id)}else p.tracked=p.tracked.filter(x=>x!==id);await save();updCounts()});
+const shown=g=>[...document.querySelectorAll(`details[data-g="${g}"] [data-tr]`)].map(c=>c.dataset.tr);
+document.querySelectorAll('[data-all]').forEach(b=>b.onclick=async()=>{for(const id of shown(b.dataset.all))if(!p.tracked.includes(id))p.tracked.push(id);await save();renderLib()});
+document.querySelectorAll('[data-none]').forEach(b=>b.onclick=async()=>{const s=new Set(shown(b.dataset.none));p.tracked=p.tracked.filter(x=>!s.has(x));await save();renderLib()});
+document.querySelectorAll('[data-nov]').forEach(b=>b.onclick=()=>addDerived(b.dataset.nov,-9,9,'Novena before '));
+document.querySelectorAll('[data-eve]').forEach(b=>b.onclick=()=>addDerived(b.dataset.eve,-1,1,'Eve of '))}
+function updCounts(){const set=new Set(P().tracked);document.querySelectorAll('#libList details').forEach(d=>{const g=LIB_GROUPS.find(x=>x.g===d.dataset.g);d.querySelector('summary .m').textContent=`${g.items.filter(x=>set.has(x[0])).length} tracked of ${g.items.length}`})}
+async function addDerived(id,off,span,prefix){const it=LIB[id];P().custom.push({id:crypto.randomUUID(),r:'REL:'+id,o:off,s:span,label:prefix+it.n,note:''});await save();flash(`Added "${prefix+it.n}" to custom dates.`)}
+function flash(m){const n=document.createElement('div');n.textContent=m;n.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;padding:8px 14px;border-radius:8px;z-index:8;font-size:14px';document.body.appendChild(n);setTimeout(()=>n.remove(),2200)}
+let libT;$('libQ').oninput=()=>{clearTimeout(libT);libT=setTimeout(renderLib,150)};$('libOnly').onchange=renderLib;
+
+// custom
+$('c_wd').innerHTML=WDS.map((w,i)=>`<option value="${i}">${w}</option>`).join('');$('c_mon').innerHTML=MONS.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+$('c_rel').innerHTML=LIB_GROUPS.map(g=>`<optgroup label="${esc(g.name)}">${g.items.map(x=>`<option value="${x[0]}">${esc(x[1])}</option>`).join('')}</optgroup>`).join('');
+let cEdit=null;
+function cShow(){const t=$('c_type').value;$('w_md').classList.toggle('hide',t!=='F');$('w_once').classList.toggle('hide',t!=='ONCE');$('w_nth').classList.toggle('hide',t!=='N'&&t!=='M');$('c_mon').classList.toggle('hide',t!=='N');$('w_e').classList.toggle('hide',t!=='E'&&t!=='OE');$('w_rel').classList.toggle('hide',t!=='REL');cPrev()}
+function cBuild(){const t=$('c_type').value;let r;
+if(t==='F'){const m=$('c_md').value.trim().match(/^(\d{1,2})[-\/](\d{1,2})$/);if(!m||+m[1]<1||+m[1]>12||+m[2]<1||+m[2]>31)return null;r='F:'+String(+m[1]).padStart(2,'0')+'-'+String(+m[2]).padStart(2,'0')}
+else if(t==='ONCE'){if(!$('c_once').value)return null;r='ONCE:'+$('c_once').value}
+else if(t==='N')r=`N:${$('c_mon').value}:${$('c_nth').value}:${$('c_wd').value}`;else if(t==='M')r=`M:${$('c_nth').value}:${$('c_wd').value}`;
+else if(t==='E'||t==='OE')r=t+':'+(+$('c_e').value||0);else r='REL:'+$('c_rel').value;
+return{r,o:+$('c_off').value||0,s:Math.min(120,Math.max(1,+$('c_span').value||1))}}
+function cPrev(){const it=cBuild();if(!it){$('cPrev').textContent='';return}const t=today(),o=occBetween(it,t,addD(t,365*3)).slice(0,3);
+$('cPrev').textContent=o.length?'Next: '+o.map(x=>+x.end===+x.start?fmt(x.start):fmt(x.start)+' – '+fmt(x.end)).join(' · '):'No upcoming dates.'}
+$('c_type').onchange=cShow;['c_nth','c_wd','c_mon','c_rel','c_once'].forEach(i=>$(i).onchange=cPrev);['c_md','c_e','c_off','c_span'].forEach(i=>$(i).oninput=cPrev);
+function cReset(){cEdit=null;$('c_type').value='F';['c_md','c_once','c_label','c_note'].forEach(i=>$(i).value='');$('c_e').value=$('c_off').value=0;$('c_span').value=1;$('cTitle').textContent='Add a custom date';$('cSave').textContent='Add date';$('cCancel').classList.add('hide');cShow()}
+$('cCancel').onclick=cReset;
+$('cSave').onclick=async()=>{const it=cBuild();if(!it){alert('Check the date. Use MM-DD, for example 12-13.');return}
+const t=$('c_type').value;const fallback=t==='REL'?LIB[$('c_rel').value].n:'Custom date';
+const rec={id:cEdit||crypto.randomUUID(),...it,label:$('c_label').value.trim()||fallback,note:$('c_note').value.trim()};
+const p=P();if(cEdit)p.custom=p.custom.map(x=>x.id===cEdit?rec:x);else p.custom.push(rec);await save();cReset();renderCustom();flash('Saved.')};
+function renderCustom(){const p=P(),t=today();
+$('cBody').innerHTML=p.custom.map(c=>{const o=nextOcc(c,t);return`<tr><td>${esc(c.label)}${c.note?'<br><span class="m">'+esc(c.note)+'</span>':''}</td><td>${esc(ruleText(c))}</td><td>${o?fmt(o.start)+(+o.end!==+o.start?' – '+fmt(o.end):''):'—'}</td><td style="white-space:nowrap"><button class="sm" data-ce="${c.id}">Edit</button> <button class="sm w" data-cd="${c.id}">Delete</button></td></tr>`}).join('')||'<tr><td colspan="4" class="m">No custom dates yet. Birthdays, anniversaries, and personal dates go here.</td></tr>';
+document.querySelectorAll('[data-cd]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this date?'))return;p.custom=p.custom.filter(x=>x.id!==b.dataset.cd);await save();renderCustom()});
+document.querySelectorAll('[data-ce]').forEach(b=>b.onclick=()=>{const c=p.custom.find(x=>x.id===b.dataset.ce);cEdit=c.id;const[pf,a,bb,cc]=c.r.split(':');$('c_type').value=pf;
+if(pf==='F')$('c_md').value=a;if(pf==='ONCE')$('c_once').value=a;if(pf==='N'){$('c_mon').value=a;$('c_nth').value=bb;$('c_wd').value=cc}if(pf==='M'){$('c_nth').value=a;$('c_wd').value=bb}if(pf==='E'||pf==='OE')$('c_e').value=a;if(pf==='REL')$('c_rel').value=a;
+$('c_off').value=c.o||0;$('c_span').value=c.s||1;$('c_label').value=c.label;$('c_note').value=c.note||'';$('cTitle').textContent='Edit custom date';$('cSave').textContent='Save changes';$('cCancel').classList.remove('hide');cShow();scrollTo(0,0)})}
+
+// year
+function renderYear(){const y0=today().getFullYear();if(!$('yrSel').options.length){$('yrSel').innerHTML=[0,1,2,3,4].map(i=>`<option>${y0-1+i}</option>`).join('');$('yrSel').value=y0}
+const y=+$('yrSel').value,p=P(),from=D(y,0,1),to=D(y,11,31),rows=[];
+for(const it of trackedItems(p))for(const o of occBetween(it,from,to))if(o.start.getFullYear()===y)rows.push({it,o});
+rows.sort((a,b)=>a.o.start-b.o.start);
+$('yrBody').innerHTML=rows.length?MONS.map((mn,m)=>{const r=rows.filter(x=>x.o.start.getMonth()===m);if(!r.length)return'';
+return`<div class="month"><h3>${mn} ${y}</h3><table>${r.map(x=>`<tr><td style="width:150px">${fmtW(x.o.start)}${+x.o.end!==+x.o.start?'<br><span class="m">to '+fmtW(x.o.end)+'</span>':''}</td><td>${esc(x.it.label)}<br><span class="m">${esc(x.it.gn)} · window opens ${fmt(addD(x.o.start,-p.win))}</span></td><td class="noprint" style="white-space:nowrap;width:120px">${calBtns(x.it,x.o)}</td></tr>`).join('')}</table></div>`}).join(''):'<p class="m">No tracked dates this year.</p>';wireIcs($('yrBody'))}
+$('yrSel').onchange=renderYear;
+
+// ics
+function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function fold(l){const out=[];while(l.length>73){out.push(l.slice(0,73));l=' '+l.slice(73)}out.push(l);return out.join('\r\n')}
+function buildIcs(pairs,opt){const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Key Dates//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Key Dates'];
+const ev=(title,desc,s,e,alarm)=>{L.push('BEGIN:VEVENT','UID:'+crypto.randomUUID()+'@keydates','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+ymd(s),'DTEND;VALUE=DATE:'+ymd(addD(e,1)),fold('SUMMARY:'+icsEsc(title)));
+if(desc)L.push(fold('DESCRIPTION:'+icsEsc(desc)));L.push('TRANSP:TRANSPARENT');if(opt.priv)L.push('CLASS:PRIVATE');
+if(alarm>=0)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:'+(alarm===0?'PT9H':'-P'+alarm+'D'),'END:VALARM');L.push('END:VEVENT')};
+for(const[it,o]of pairs){const title=opt.priv?'Key date':it.label,desc=opt.priv?'':[it.gn,it.note].filter(Boolean).join(' · ');ev(title,desc,o.start,o.end,opt.alarm);
+if(opt.win&&opt.winDays>0)ev(opt.priv?'Window opens':'Window: '+it.label,'',addD(o.start,-opt.winDays),addD(o.start,-1),-1)}
+L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n'}
+function download(text,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+$('xIcs').onclick=()=>{const p=P(),items=trackedItems(p);if(!items.length){alert('No tracked dates in this profile.');return}
+const t=today(),end=D(t.getFullYear()+(+$('xYears').value),11,31),pairs=[];for(const it of items)for(const o of occBetween(it,t,end))pairs.push([it,o]);
+pairs.sort((a,b)=>a[1].start-b[1].start);download(buildIcs(pairs,{alarm:+$('xAlarm').value,priv:$('xPriv').value==='1',win:$('xWindow').checked,winDays:p.win}),'key-dates-'+slug(p.name)+'.ics','text/calendar');flash(pairs.length+' events exported.')};
+
+// settings
+function renderSettings(){const p=P();$('pName').value=p.name;$('pWin').value=p.win;$('setMsg').textContent=''}
+$('pSave').onclick=async()=>{const p=P();p.name=$('pName').value.trim()||'Profile';p.win=Math.max(0,Math.min(60,+$('pWin').value||0));await save();renderProfiles();flash('Profile saved.')};
+$('pNew').onclick=async()=>{const n=prompt('Profile name (a code, not a client\'s name):','Profile '+(state.profiles.length+1));if(!n)return;const p=newProfile(n.trim());state.profiles.push(p);state.cur=p.id;await save();renderProfiles();renderSettings()};
+$('pDup').onclick=async()=>{const s=P();const p={...JSON.parse(JSON.stringify(s)),id:crypto.randomUUID(),name:s.name+' (copy)'};p.custom.forEach(c=>c.id=crypto.randomUUID());state.profiles.push(p);state.cur=p.id;await save();renderProfiles();renderSettings()};
+$('pDel').onclick=async()=>{if(state.profiles.length===1){alert('This is the only profile. Erase all data instead, or create another profile first.');return}if(!confirm(`Delete profile "${P().name}" and all its dates?`))return;state.profiles=state.profiles.filter(p=>p.id!==state.cur);state.cur=state.profiles[0].id;await save();renderProfiles();renderSettings()};
+$('bExp').onclick=()=>download(JSON.stringify({v:1,plain:state}),'key-dates-backup.kdb','text/plain');
+$('bImp').onclick=()=>$('fileIn').click();
+$('fileIn').onchange=async()=>{const f=$('fileIn').files[0];if(!f)return;const raw=await f.text();$('fileIn').value='';let o;try{o=JSON.parse(raw)}catch(e){alert('That file is not a Key Dates backup.');return}
+if(!o.plain||!o.plain.profiles){alert(o.ct?'That backup was encrypted with a passphrase and cannot be opened by this version.':'That file is not a Key Dates backup.');return}
+if(!confirm('Replace the data on this device with this backup?'))return;state=o.plain;await save();enterApp();flash('Backup restored.')};
+$('wipe').onclick=async()=>{if(confirm('Erase all profiles and dates on this device? This cannot be undone.')&&confirm('Are you sure?')){state=freshState();await save();enterApp();flash('All data erased.')}};
+
+state=load()||freshState();save();cReset();enterApp();
+</script></body></html>
