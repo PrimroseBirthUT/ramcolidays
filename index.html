@@ -141,7 +141,8 @@ details.grp .body{padding:0 12px 12px}
 <li>Catholic saints follow the General Roman Calendar (including additions through 2026) and the US proper calendar. Diocesan and national calendars may move or add celebrations; when a feast falls on a Sunday or in Holy Week it may be transferred.</li>
 <li>Easter is calculated by the Western (Gregorian) method; Orthodox Easter by the Julian method.</li>
 <li>LDS observances are listed for awareness; most are commemorations rather than official holidays. Conference and devotional dates should be confirmed each year.</li>
-<li>Solstices, equinoxes, and full moons are calculated in this device's time zone and are approximate (full moons may be off by a day).</li></ul>
+<li>Ritual Dates come from Alison Miller, <i>Healing the Unimaginable</i> (2012), Appendix 2, pp. 291–293. Groups vary; use them only as prompts for the client's own experience.</li>
+<li>Solstices, equinoxes, and full moons are calculated astronomically in this device's time zone.</li></ul>
 </div></div>
 
 </main></section>
@@ -268,7 +269,7 @@ function renderLib(){const p=P(),q=$('libQ').value.trim().toLowerCase(),only=$('
 const openState={};document.querySelectorAll('#libList details').forEach(d=>openState[d.dataset.g]=d.open);
 $('libList').innerHTML=LIB_GROUPS.map(g=>{const its=g.items.map(x=>LIB[x[0]]).filter(it=>(!q||it.n.toLowerCase().includes(q)||ruleText(it).toLowerCase().includes(q))&&(!only||set.has(it.id)));
 if(!its.length)return'';const cnt=g.items.filter(x=>set.has(x[0])).length;const open=q||only||openState[g.g];
-return`<details class="grp" data-g="${g.g}" ${open?'open':''}><summary><span>${esc(g.name)}</span><span class="m">${cnt} tracked of ${g.items.length}</span></summary><div class="body">
+return`<details class="grp" data-g="${g.g}" ${open?'open':''}><summary><span>${esc(g.name)}</span><span class="m">${cnt} tracked of ${g.items.length}</span></summary><div class="body">${g.desc?`<p class="m">${esc(g.desc)}</p>`:''}
 <div class="row" style="margin-bottom:6px"><button class="sm" data-all="${g.g}">Track all shown</button><button class="sm" data-none="${g.g}">Clear all shown</button></div>
 ${its.map(it=>{const o=nextOcc(it,t);return`<div class="lib-item"><label class="chk"><input type="checkbox" data-tr="${it.id}" ${set.has(it.id)?'checked':''}><span>${esc(it.n)}<br><span class="m">${esc(ruleText(it))}${it.note?' · '+esc(it.note):''}${o?' · next '+fmt(o.start):''}</span></span></label>
 <div class="row" style="align-items:flex-start"><button class="sm" data-nov="${it.id}" title="Add the nine days before as a custom date">+ Novena</button><button class="sm" data-eve="${it.id}" title="Add the day before as a custom date">+ Eve</button></div></div>`}).join('')}</div></details>`}).join('')||'<p class="m">No matches.</p>';

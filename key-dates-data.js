@@ -81,7 +81,39 @@ const LIB_GROUPS=[
 {g:'season',name:'Seasonal and other recurring dates',items:[
 ['s-mareq','Spring (March) equinox','SOL:0'],['s-junsol','Summer (June) solstice','SOL:1'],['s-sepeq','Fall (September) equinox','SOL:2'],['s-decsol','Winter (December) solstice','SOL:3'],
 ['s-imbolc','February 2 (cross-quarter)','F:02-02'],['s-may','April 30–May 1 (cross-quarter)','F:04-30',2],['s-aug','August 1 (cross-quarter)','F:08-01'],['s-oct','October 31–November 1 (cross-quarter)','F:10-31',2],
-['s-f13','Friday the 13th','F13'],['s-fm','Full moons (approximate)','FM',1,0,'Calculated; may be off by a day.']
+['s-f13','Friday the 13th','F13'],['s-fm','Full moons','FM',1,0,'Calculated for this device\'s time zone.']
+]},
+{g:'ritual',name:'Ritual Dates',desc:'From Alison Miller, Healing the Unimaginable: Treating Ritual Abuse and Mind Control (Karnac, 2012), Appendix 2, pp. 291–293 (calendar by Stella Katz). Dates and spellings vary between groups. The appendix notes that celebrations are often held on the full moon nearest the listed date and occur from midnight to dawn on the day listed; consider also tracking full moons.',items:[
+['r-newyear','New Year','F:01-01'],
+['r-winebald','St. Winebald Day','F:01-07',1,0,'Correlates with Christian Epiphany.'],
+['r-revels-jan','Satanic Revels (January)','F:01-17'],
+['r-agre','St. Agre\'s Day','F:01-20'],
+['r-imbolc','Imbolc / Candlemas','F:02-01',2,0,'Feb 1 or 2, or the first full moon of Aquarius.'],
+['r-shrovetide','Shrovetide (three days before Ash Wednesday)','E:-49',3],
+['r-walpurgis-feb','St. Walpurgis Day','F:02-25'],
+['r-eichatadt','St. Eichatadt Day','F:03-01'],
+['r-spring-eq','Spring Equinox (March 20–21)','F:03-20',2],
+['r-easter','Easter (baptisms, rebirth, high black mass, mock crucifixions)','E:0',1,0,'The appendix lists four Easter observances.'],
+['r-prep-sac','Preparation period (April 19–May 1)','F:04-19',13],
+['r-grand-climax','Grand Climax / Da Meur Corpus de Baahl (April 21–May 1)','F:04-21',11],
+['r-walpurgis','Walpurgis Night (Corpus de Baahl)','F:04-30'],
+['r-beltane','Beltane','F:05-01'],
+['r-summer-sol','Summer Solstice','F:06-21'],
+['r-midsummer','Midsummer\'s Eve','F:06-23'],
+['r-demon-jul','Demon Revels (July)','F:07-01'],
+['r-jul17','Sacrifices of first-born males (July 17–23)','F:07-17',7],
+['r-lugh','Lughnassadh','F:08-02'],
+['r-revels-aug','Satanic Revels (August)','F:08-03'],
+['r-beast-prep','Preparation begins for the Feast of the Beast / Marriage to Satan','F:08-26'],
+['r-beast','Feast of the Beast','F:09-07'],
+['r-midnight-host','Midnight Host (Fall Equinox, Sept 20–21)','F:09-20',2],
+['r-halloween-season','Halloween season (October 29–November 1)','F:10-29',4,0,'Series of related rituals per the appendix footnote.'],
+['r-allhallows','All Hallows Eve','F:10-29'],
+['r-samain','Samain','F:10-31'],
+['r-halloween','Halloween (November 1)','F:11-01'],
+['r-revels-nov','Satanic Revels (November)','F:11-04'],
+['r-winter-sol','Winter Solstice (December 12–22)','F:12-12',11],
+['r-demon-xmas','Demon Revels (Christmas, Dec 24–25)','F:12-24',2]
 ]}
 ];
 // General Roman Calendar fixed celebrations [MM-DD, name, rank]
